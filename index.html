@@ -1878,11 +1878,17 @@
             <div class="contact-content">
                 <h2 class="section-title fade-in">Get In Touch</h2>
                 <p class="section-subtitle fade-in">Ready to start your project? Reach us at <a href="mailto:support@driftcodelabs.com" style="color: var(--accent-primary); text-decoration: none; font-weight: 600;">support@driftcodelabs.com</a></p>
-                <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-                    <!-- Netlify form: when deployed on Netlify, submissions will be captured and can be emailed to your address in Netlify settings.
-                         If you prefer Formspree, replace the form action with your Formspree endpoint and remove the Netlify attributes. -->
-                    <input type="hidden" name="form-name" value="contact">
-                    <input type="hidden" name="bot-field" id="bot-field">
+             <!-- Form posts to FormSubmit.co to forward submissions to support@driftcodelabs.com.
+                 FormSubmit will send a verification email to that address the first time — please click the verification link
+                 to activate forwarding. This approach works on GitHub Pages (no server required).
+             -->
+             <form class="contact-form" id="contactForm" name="contact" method="POST" action="https://formsubmit.co/support@driftcodelabs.com">
+                <input type="hidden" name="_subject" value="New message from DriftCode Labs website">
+                <input type="hidden" name="_captcha" value="false">
+                <!-- Optional: redirect after successful submit. Uncomment and change if you add a thank-you page -->
+                <!-- <input type="hidden" name="_next" value="https://driftcodelabs.com/thank-you.html"> -->
+                <!-- Honeypot for spam bots (kept for compatibility) -->
+                <input type="hidden" name="bot-field" id="bot-field">
                     <div class="form-message" id="formMessage"></div>
                     <div class="form-group">
                         <input type="text" id="name" name="name" placeholder=" " required>
